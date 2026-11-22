@@ -1,0 +1,28 @@
+{% extends 'directorio/base.html' %}
+{% block title %}Mis Visitas - Por El Barrio{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Mis Visitas Recientes</h2>
+        <a href="{% url 'directorio:mi_panel' %}" class="btn btn-secondary btn-sm">Volver al Panel</a>
+    </div>
+
+    {% if visitas %}
+        <div class="list-group">
+            {% for visita in visitas %}
+            <a href="{% url 'directorio:detalle_local' visita.local.id %}" class="list-group-item list-group-item-action">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">{{ visita.local.nombre }}</h5>
+                        <small class="text-muted">{{ visita.local.zona.nombre }} | {{ visita.local.categoria.nombre }}</small>
+                    </div>
+                    <small class="text-muted">{{ visita.fecha|date:"d/m/Y H:i" }}</small>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">Aún no has visitado ningún local. <a href="{% url 'directorio:lista_locales' %}">Explora los locales</a>.</div>
+    {% endif %}
+</div>
+{% endblock %}

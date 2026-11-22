@@ -20,6 +20,19 @@
                 <div class="card h-100 shadow-sm">
                     <div class="card-body">
                         <h5 class="card-title">{{ local.nombre }}</h5>
+                        <div class="mt-3 p-2 bg-light rounded">
+    <small class="text-muted">
+        <i class="bi bi-eye-fill"></i> <strong>{{ local.total_visitas }}</strong> visitas totales
+    </small>
+    {% if local.ultimas_visitas %}
+    <div class="mt-2">
+        <small class="text-muted d-block">Últimas visitas:</small>
+        {% for v in local.ultimas_visitas %}
+            <span class="badge bg-secondary me-1">{{ v.fecha|date:"d/m" }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
                         <p class="card-text text-muted small">{{ local.zona.nombre }} | {{ local.categoria.nombre }}</p>
                         <a href="{% url 'directorio:editar_local' local.id %}" class="btn btn-primary w-100">
                             <i class="bi bi-pencil-square"></i> Editar Local

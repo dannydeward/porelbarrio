@@ -34,6 +34,10 @@
         {% csrf_token %}
         <button type="submit" class="menu-link" style="background:none;border:none;cursor:pointer;color:inherit;font-family:inherit;font-size:inherit;padding:0;">Salir</button>
     </form>
+
+    <a href="{% url 'directorio:mis_visitas' %}" class="menu-link">
+    <i class="bi bi-clock-history"></i> Mis Visitas
+</a>
 {% else %}
     <a href="{% url 'directorio:seleccionar_tipo' %}" class="menu-link"><i class="bi bi-box-arrow-in-right"></i> Login/Registrate</a>
 {% endif %}

@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404
 from django.db.models import Q
 from django.utils import timezone
-from .models import Local, Zona, Categoria, Promocion, Evento
+from .models import Local, Zona, Categoria, Promocion, Evento, Visita
 
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect
@@ -78,6 +78,9 @@ def detalle_local(request, local_id):
         id=local_id,
         es_activo=True
     )
+
+    ip = request.META.get('REMOTE_ADDR')
+    Visita.objects.create(local=local, usuario=request.user if request.user.is_authenticated else None, ip=ip)
     
     promos_activas = local.promociones.filter(
         es_activa=True,
@@ -170,9 +173,18 @@ def en_construccion(request):
 @login_required
 def mi_panel(request):
     mis_locales = Local.objects.filter(usuario=request.user)
+    
+    if not mis_locales.exists():
+        messages.error(request, "Acceso solo para Asociados.")
+        return redirect('directorio:inicio')
+    
+    # Agregar contador de visitas a cada local
+    for local in mis_locales:
+        local.total_visitas = local.visitas.count()
+        local.ultimas_visitas = local.visitas.order_by('-fecha')[:10]
+    
     context = {'mis_locales': mis_locales}
     return render(request, 'directorio/mi_panel.html', context)
-
 @login_required
 def editar_local(request, local_id):
     local = get_object_or_404(Local, id=local_id)
@@ -357,3 +369,8 @@ def contacto(request):
 
 def aparecer(request):
     return render(request, 'directorio/aparecer.html')
+
+@login_required
+def mis_visitas(request):
+    visitas = Visita.objects.filter(usuario=request.user).select_related('local', 'local__zona').order_by('-fecha')[:50]
+    return render(request, 'directorio/mis_visitas.html', {'visitas': visitas})

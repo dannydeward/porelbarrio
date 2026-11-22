@@ -144,3 +144,16 @@ class Evento(models.Model):
         
             def __str__(self):
                 return f"{self.local.nombre} - {self.titulo}"
+
+
+class Visita(models.Model):
+    local = models.ForeignKey(Local, on_delete=models.CASCADE, related_name='visitas')
+    usuario = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    fecha = models.DateTimeField(auto_now_add=True)
+    ip = models.GenericIPAddressField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-fecha']
+
+    def __str__(self):
+        return f"{self.local.nombre} - {self.fecha.strftime('%d/%m/%Y %H:%M')}"

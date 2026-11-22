@@ -481,7 +481,65 @@ body {
         padding: 1rem;
     }
     .hero-logo {
-        height: 40px;
+        height: 80px; /* Antes era 40px */
+    }
+    .hero-title {
+        font-size: 1.3rem;
+    }
+    .hero-subtitle {
+        font-size: 0.85rem;
+    }
+    .menu-link {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.5rem;
+    }
+    .sidebar-menu {
+        position: static;
+        margin-bottom: 1rem;
+    }
+    .main-content-area {
+        padding: 1rem;
+    }
+}@media (max-width: 768px) {
+    .hero-header {
+        padding: 1rem;
+    }
+    .hero-logo {
+        height: 80px; /* Antes era 40px */
+    }
+    .hero-title {
+        font-size: 1.3rem;
+    }
+    .hero-subtitle {
+        font-size: 0.85rem;
+    }
+    .menu-link {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.5rem;
+    }
+    .sidebar-menu {
+        position: static;
+        margin-bottom: 1rem;
+    }
+    .main-content-area {
+        padding: 1rem;
+    }
+}@media (max-width: 768px) {
+    .hero-header {
+        padding: 1rem;
+    }
+    .hero-logo {
+        height: 80px; /* Antes era 40px */
+    }
+    .hero-title {
+        font-size: 1.3rem;
+    }
+    .hero-subtitle {
+        font-size: 0.85rem;
+    }
+    .menu-link {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.5rem;
     }
     .sidebar-menu {
         position: static;

@@ -50,6 +50,7 @@ urlpatterns = [
 # ... dentro de urlpatterns ...
 path('cambiar-clave/', auth_views.PasswordChangeView.as_view(template_name='directorio/cambiar_clave.html', success_url='/cambiar-clave/done/'), name='cambiar_clave'),
 path('cambiar-clave/done/', auth_views.PasswordChangeDoneView.as_view(template_name='directorio/cambiar_clave_done.html'), name='cambiar_clave_done'),
+path('mis-visitas/', views.mis_visitas, name='mis_visitas'),
   
      
 ]
