@@ -23,7 +23,7 @@ body {
     border-bottom: 3px solid var(--color-primary);
 }
 
-.hero-container {
+.hero-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -37,7 +37,7 @@ body {
 }
 
 .hero-logo {
-    height: 150px;
+    height: 90px; /* Logo más chico en web */
     width: auto;
     display: block;
 }
@@ -48,7 +48,7 @@ body {
 }
 
 .hero-title {
-    font-size: 2rem;
+    font-size: 2.8rem; /* Título más grande */
     font-weight: 700;
     color: #E87722;
     margin: 0;
@@ -56,18 +56,19 @@ body {
 }
 
 .hero-subtitle {
-    font-size: 1rem;
+    font-size: 1.1rem;
     color: #E87722;
     margin: 0.3rem 0 0 0;
     font-weight: 500;
 }
 
 .hero-right {
-    flex: 0 0 auto;
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
     justify-content: flex-end;
+    max-width: 1400px;
+    margin: 1rem auto 0;
 }
 
 .menu-link {
@@ -500,52 +501,95 @@ body {
     .main-content-area {
         padding: 1rem;
     }
-}@media (max-width: 768px) {
-    .hero-header {
-        padding: 1rem;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .sidebar-menu { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; z-index: 999; border-radius: 0; padding: 5rem 1.5rem 1.5rem; transition: left 0.3s ease; overflow-y: auto; }
+    .sidebar-menu.active { left: 0; }
+    .hero-top { flex-direction: column; text-align: center; }
+    .hero-logo { height: 60px; }
+    .hero-title { font-size: 1.8rem; }
+    .hero-right { display: none; }
+}
+
+/* Botón hamburguesa (oculto en desktop) */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Overlay oscuro al abrir el menú */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 998;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* Ajustes responsive del sidebar */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
     }
-    .hero-logo {
-        height: 80px; /* Antes era 40px */
-    }
-    .hero-title {
-        font-size: 1.3rem;
-    }
-    .hero-subtitle {
-        font-size: 0.85rem;
-    }
-    .menu-link {
-        font-size: 0.8rem;
-        padding: 0.4rem 0.5rem;
-    }
+    
     .sidebar-menu {
-        position: static;
-        margin-bottom: 1rem;
+        position: fixed;
+        top: 0;
+        left: -280px;
+        width: 260px;
+        height: 100vh;
+        z-index: 999;
+        border-radius: 0;
+        padding: 4rem 1.5rem 1.5rem;
+        transition: left 0.3s ease;
+        overflow-y: auto;
     }
+    
+    .sidebar-menu.active {
+        left: 0;
+    }
+    
     .main-content-area {
+        width: 100%;
         padding: 1rem;
     }
-}@media (max-width: 768px) {
-    .hero-header {
-        padding: 1rem;
+    
+    /* Ajuste del header en móvil */
+    .hero-top {
+        flex-direction: column;
+        text-align: center;
     }
+    
     .hero-logo {
-        height: 80px; /* Antes era 40px */
+        height: 60px;
     }
+    
     .hero-title {
-        font-size: 1.3rem;
+        font-size: 1.8rem;
     }
-    .hero-subtitle {
-        font-size: 0.85rem;
-    }
-    .menu-link {
-        font-size: 0.8rem;
-        padding: 0.4rem 0.5rem;
-    }
-    .sidebar-menu {
-        position: static;
-        margin-bottom: 1rem;
-    }
-    .main-content-area {
-        padding: 1rem;
+    
+    .hero-right {
+        display: none; /* Ocultamos el menú superior en móvil */
     }
 }
