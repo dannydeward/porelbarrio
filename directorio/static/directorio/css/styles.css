@@ -503,15 +503,75 @@ body {
     }
 }
 
-@media (max-width: 768px) {
-    .menu-toggle { display: block; }
-    .sidebar-menu { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; z-index: 999; border-radius: 0; padding: 5rem 1.5rem 1.5rem; transition: left 0.3s ease; overflow-y: auto; }
-    .sidebar-menu.active { left: 0; }
-    .hero-top { flex-direction: column; text-align: center; }
-    .hero-logo { height: 60px; }
-    .hero-title { font-size: 1.8rem; }
-    .hero-right { display: none; }
+@@media (max-width: 768px) {
+    .hero-header {
+        padding: 1rem;
+    }
+    
+    .hero-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+    }
+    
+    .hero-left {
+        order: 2;
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .menu-toggle {
+        order: 1;
+        position: static;
+        display: block;
+        margin: 0;
+    }
+    
+    .mobile-login-btn {
+        order: 3;
+        position: static;
+        display: block;
+        margin: 0;
+    }
+    
+    .hero-center {
+        order: 4;
+        width: 100%;
+        margin-top: 1rem;
+    }
+    
+    .hero-logo {
+        height: 50px;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .hero-right {
+        display: none;
+    }
+    
+    .sidebar-menu {
+        position: fixed;
+        top: 0;
+        left: -300px;
+        width: 280px;
+        height: 100vh;
+        z-index: 999;
+        border-radius: 0;
+        padding: 5rem 1.5rem 1.5rem;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+    }
+    
+    .sidebar-menu.active {
+        left: 0;
+    }
 }
+
 
 /* Botón hamburguesa (oculto en desktop) */
 .menu-toggle {
@@ -591,5 +651,25 @@ body {
     
     .hero-right {
         display: none; /* Ocultamos el menú superior en móvil */
+    }
+}
+
+.mobile-login-btn {
+    display: none;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--color-secondary);
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-login-btn {
+        display: block;
+    }
+    
+    .hero-top {
+        position: relative;
     }
 }

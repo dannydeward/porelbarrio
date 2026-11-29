@@ -17,11 +17,14 @@
 <body>
 
    <header class="hero-header">
-    <div class="hero-top">
-        <div class="hero-left">
+    <div class="hero-top">       
+       <div class="hero-left">
             <img src="{% static 'directorio/img/logovertical.jpg' %}" alt="Por El Barrio" class="hero-logo">
         </div>
         <div class="hero-center">
+            <a href="{% url 'directorio:seleccionar_tipo' %}" class="mobile-login-btn"> 
+            <i class="bi bi-person-circle"></i>
+            </a>
             <h1 class="hero-title">POR EL BARRIO</h1>
             <p class="hero-subtitle">Encuentra lo que buscas cerca de ti: gastronomía, servicios y más.</p>
         </div>
