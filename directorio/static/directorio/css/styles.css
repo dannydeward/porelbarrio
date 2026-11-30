@@ -503,57 +503,79 @@ body {
     }
 }
 
-@@media (max-width: 768px) {
+@media (max-width: 768px) {
     .hero-header {
         padding: 1rem;
     }
-    
+
     .hero-top {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        position: relative;
+        gap: 0.5rem;
     }
-    
+
+    .menu-toggle {
+        display: block;
+        order: 1;
+    }
+
     .hero-left {
         order: 2;
         flex: 1;
         display: flex;
         justify-content: center;
     }
-    
-    .menu-toggle {
-        order: 1;
-        position: static;
-        display: block;
-        margin: 0;
-    }
-    
-    .mobile-login-btn {
+
+    .hero-actions {
         order: 3;
-        position: static;
-        display: block;
-        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
     }
-    
+
     .hero-center {
         order: 4;
         width: 100%;
-        margin-top: 1rem;
+        text-align: center;
+        margin-top: 0.5rem;
     }
-    
+
+    .mobile-login-btn {
+        display: block;
+        color: var(--color-secondary);
+        font-size: 1.4rem;
+        text-decoration: none;
+    }
+
+    .mobile-logout-form {
+        display: inline;
+        margin: 0;
+        padding: 0;
+    }
+
+    .mobile-logout-btn {
+        background: none;
+        border: none;
+        color: var(--color-accent);
+        font-size: 1.4rem;
+        cursor: pointer;
+        padding: 0;
+    }
+
     .hero-logo {
         height: 50px;
     }
-    
+
     .hero-title {
         font-size: 1.8rem;
     }
-    
+
     .hero-right {
         display: none;
     }
-    
+
     .sidebar-menu {
         position: fixed;
         top: 0;
@@ -566,12 +588,11 @@ body {
         transition: left 0.3s ease;
         overflow-y: auto;
     }
-    
+
     .sidebar-menu.active {
         left: 0;
     }
 }
-
 
 /* Botón hamburguesa (oculto en desktop) */
 .menu-toggle {
@@ -671,5 +692,38 @@ body {
     
     .hero-top {
         position: relative;
+    }
+}
+
+.mobile-logout-form {
+    display: none;
+    margin: 0;
+    padding: 0;
+}
+
+.mobile-logout-btn {
+    background: none;
+    border: none;
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .mobile-login-btn {
+        display: block;
+        position: static;
+        order: 3;
+        color: var(--color-secondary);
+        font-size: 1.5rem;
+        text-decoration: none;
+        margin-left: 0.5rem;
+    }
+    
+    .mobile-logout-form {
+        display: block;
+        order: 4;
     }
 }
